@@ -5,11 +5,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o pixelger.zip
+      - run: ls -l && unzip -o *.zip
+      - run: echo "android { lint { checkReleaseBuilds false }; buildTypes { release { signingConfig signingConfigs.debug } } }" >> app/build.gradle
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
-      - run: gradle assembleDebug
+      - run: gradle assembleRelease
+      - run: cp app/build/outputs/apk/release/app-release.apk PixelGer.apk
       - uses: actions/upload-artifact@v4
-        with: { name: PixelGer, path: app/build/outputs/apk/debug/*.apk }
+        with: { name: PixelGer, path: PixelGer.apk }
