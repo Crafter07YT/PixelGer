@@ -6,6 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: ls -l && unzip -o *.zip
+      - run: mkdir -p app/src/main/assets && curl -fsSL -o app/src/main/assets/pixel.ttf "https://github.com/google/fonts/raw/main/ofl/pixelifysans/PixelifySans%5Bwght%5D.ttf" || echo "Font download failed"
       - run: echo "android { lint { checkReleaseBuilds false }; buildTypes { release { signingConfig signingConfigs.debug } } }" >> app/build.gradle
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
